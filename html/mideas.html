@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>연습 기록 | PIN LAB</title>
+    <link rel="icon" href="../images/portfolio-icon.png" />
+    <link rel="stylesheet" href="../css/bowling.css" />
+    <link rel="stylesheet" href="../css/practice-log.css" />
+    <script src="../js/practice-data.js" defer></script>
+    <script src="../js/bowling-log.js" defer></script>
+      <link rel="stylesheet" href="../css/pinlab-design.css" />
+    <script src="../js/pinlab-design.js" defer></script>
+    <link rel="stylesheet" href="../css/pinlab-nav.css" />
+  </head>
+  <body class="journal-page">
+    <header class="site-header"><nav class="nav shell">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>PIN LAB</a>
+      <div class="nav-links"><a href="index.html">홈</a><a href="minfo.html">기본 규칙</a><a href="mstudy.html">투구 기술</a><a href="mcareer.html">장비</a><a class="active" href="mideas.html">연습 기록</a><a href="mcourses.html">볼링 훈련</a><a href="mgame.html">볼링 게임</a><a class="account-nav-link" href="mauth.html">로그인</a></div>
+    </nav></header>
+    <main>
+      <section class="page-hero"><div class="shell photo-hero-layout"><div class="photo-hero-copy">
+        <p class="eyebrow">04 · PRACTICE JOURNAL</p>
+        <h1>오늘의 기록이<br />다음 투구의 기준.</h1>
+        <p class="lead">게임별 점수와 잘된 점, 개선할 점을 함께 남겨보세요. 쌓인 기록에서 나의 흐름을 읽고 다음 연습의 목표를 정합니다.</p>
+        <a class="button" href="#practice">오늘의 연습 기록하기</a>
+      </div><img class="content-photo photo-hero" src="../images/photos/writing.jpg" alt="노트에 결과와 메모를 손으로 정리하는 모습" width="1100" height="733" loading="eager" decoding="async" /></div></section>
+      <section class="section shell" id="practice" aria-labelledby="practiceHeading">
+        <div class="journal-heading"><div><p class="eyebrow">MY PROGRESS</p><h2 id="practiceHeading">한 게임씩 쌓이는 변화</h2></div><p class="journal-hint">기록은 이 브라우저에 저장됩니다.<br />백업 파일로 보관하거나 다른 기기로 옮길 수 있어요.</p></div>
+        <section class="journal-overview" aria-labelledby="journalScoreboardHeading"><div class="journal-board-heading"><div><p class="eyebrow">MY SCOREBOARD</p><h3 id="journalScoreboardHeading">나의 플레이 현황</h3></div><span class="journal-player-label">PLAYER <b>나</b></span></div>
+          <div class="journal-stats" aria-label="전체 연습 기록 요약">
+          <div><span>기록한 게임</span><strong id="statGames">0<small>게임</small></strong></div>
+          <div><span>전체 평균</span><strong id="statAverage">—</strong></div>
+          <div><span>최고 점수</span><strong id="statBest">—</strong></div>
+          <div><span>최근 5게임 평균</span><strong id="statRecent">—</strong></div>
+        </div>
+          <figure class="journal-trend" aria-labelledby="trendHeading"><figcaption><div><span>SCORE TREND</span><h3 id="trendHeading">최근 12게임의 흐름</h3></div><p>게임별 점수 · 0–300점</p></figcaption><div id="trendChart"></div><p class="trend-selected" id="trendSelected" role="status"></p><details class="trend-data" id="trendData" hidden><summary>그래프 점수 목록 보기</summary><table><thead><tr><th scope="col">연습 날짜</th><th scope="col">게임</th><th scope="col">점수</th></tr></thead><tbody id="trendTableBody"></tbody></table></details></figure>
+        </section><nav class="journal-section-links" aria-label="연습 노트 바로가기"><a href="#practiceForm">오늘의 연습 작성</a><a href="#myRecords">지난 연습 돌아보기</a></nav>
+        <div class="journal-layout">
+          <form class="practice-form journal-form" id="practiceForm">
+            <p class="eyebrow" id="formEyebrow">NEW PRACTICE</p><h3 id="formHeading">오늘의 연습 남기기</h3>
+            <p class="journal-hint" id="draftState">작성 중인 내용은 자동으로 임시 저장됩니다.</p>
+            <div class="journal-two-fields"><div class="field"><label for="playDate">연습 날짜</label><input id="playDate" type="date" min="1900-01-01" required /></div><div class="field"><label for="location">볼링장 <span class="optional">선택</span></label><input id="location" maxlength="60" placeholder="예: 동네 볼링장" /></div></div>
+            <fieldset class="journal-scores"><legend>게임별 점수</legend><p class="journal-hint">0–300점 · 한 번의 연습에 최대 12게임</p><div id="gameScores"></div><div class="journal-score-actions"><button class="journal-small-button" id="addGame" type="button">+ 게임 추가</button><span id="sessionAverage" aria-live="polite">평균 —</span></div></fieldset>
+            <div class="field"><label for="focus">오늘 집중한 항목</label><select id="focus"><option>어프로치</option><option>릴리스</option><option>스트라이크 라인</option><option>스페어 처리</option><option>멘탈과 루틴</option></select></div>
+            <div class="field"><label for="ball">사용한 볼 <span class="optional">선택</span></label><input id="ball" maxlength="60" placeholder="예: 하우스볼 12파운드" /></div>
+            <div class="field"><label for="memo">연습 메모 <span class="optional">선택</span></label><textarea id="memo" rows="3" maxlength="1000" placeholder="출발 위치, 에임 스팟, 투구 느낌을 자유롭게 적어보세요."></textarea></div>
+            <details class="journal-reflection" open><summary>연습을 돌아보고 다음 목표 정하기</summary>
+              <div class="field"><label for="good">잘된 점 <span class="optional">선택</span></label><textarea id="good" rows="2" maxlength="500" placeholder="예: 마지막 발에서 균형을 유지했다."></textarea></div>
+              <div class="field"><label for="improve">개선할 점 <span class="optional">선택</span></label><textarea id="improve" rows="2" maxlength="500" placeholder="예: 10번 핀 공략 때 회전이 많았다."></textarea></div>
+              <div class="field"><label for="nextGoal">다음 연습 목표 <span class="optional">선택</span></label><textarea id="nextGoal" rows="2" maxlength="500" placeholder="예: 같은 출발 위치에서 스페어 10번 연습하기."></textarea></div>
+            </details>
+            <div class="form-actions"><button class="button primary" id="saveRecord" type="submit">연습 기록 저장</button><button class="button" id="cancelEdit" type="button" hidden>수정 취소</button></div><p class="journal-message" id="formMessage" role="status"></p>
+          </form>
+          <section class="record-panel journal-records" id="myRecords" aria-labelledby="recordsHeading">
+            <div class="journal-records-heading"><div><p class="eyebrow">MY JOURNAL</p><h3 id="recordsHeading">나의 연습 노트</h3></div><span id="recordCount" class="journal-hint">0회 연습</span></div>
+            <aside class="journal-next-goal" id="nextGoalCard" hidden><span>다음 연습에 기억하기</span><p id="latestGoal"></p></aside>
+            <div class="journal-tools"><button class="journal-small-button" id="exportRecords" type="button">기록 백업</button><button class="journal-small-button" id="importRecords" type="button">백업 불러오기</button><input id="importFile" type="file" accept=".json,application/json" hidden /></div>
+            <div class="field"><label for="recordSearch">기록 검색</label><input id="recordSearch" type="search" maxlength="100" placeholder="볼링장, 메모, 목표 검색" /></div>
+            <div class="journal-two-fields"><div class="field"><label for="focusFilter">항목별 보기</label><select id="focusFilter"><option value="">전체 항목</option><option>어프로치</option><option>릴리스</option><option>스트라이크 라인</option><option>스페어 처리</option><option>멘탈과 루틴</option></select></div><div class="field"><label for="recordSort">정렬</label><select id="recordSort"><option value="recent">최근 연습순</option><option value="score">평균 점수 높은 순</option><option value="oldest">오래된 연습순</option></select></div></div>
+            <p class="journal-message" id="recordMessage" role="status"></p><button class="journal-small-button" id="undoDelete" type="button" hidden>삭제한 기록 되돌리기</button>
+            <div class="record-list" id="recordList"></div><button class="button journal-more" type="button" id="moreRecords" hidden>기록 더 보기</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">© 2026 PIN LAB <a href="photo-credits.html">사진 출처</a> <a href="msites.html">연결된 사이트</a></footer>
+    <script src="../js/music.js" defer></script>
+  </body>
+</html>

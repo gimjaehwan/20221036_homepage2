@@ -1,0 +1,125 @@
+<!doctype html> <!-- 브라우저가 최신 HTML 표준으로 이 문서를 해석하도록 선언합니다. -->
+<html lang="ko"> <!-- 화면의 기본 언어를 한국어로 지정합니다. -->
+<head> <!-- 문서 설정과 스타일 연결을 시작합니다. -->
+<meta charset="UTF-8"> <!-- 한글이 깨지지 않도록 문자 인코딩을 설정합니다. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 화면 너비에 맞춰 페이지를 표시합니다. -->
+<meta name="theme-color" content="#101116"> <!-- 모바일 브라우저 상단 색상을 어두운 페이지 배경과 맞춥니다. -->
+<meta name="description" content="상영 중인 영화와 선호 극장의 상영 시간을 한눈에 확인하세요."> <!-- 페이지의 핵심 기능을 검색 엔진과 공유합니다. -->
+<title>무비나우 | 영화와 상영 시간</title> <!-- 브라우저 탭에 서비스 이름을 표시합니다. -->
+<link rel="stylesheet" href="css/style.css"> <!-- 화면 디자인을 담당하는 CSS 파일을 연결합니다. -->
+</head> <!-- 문서 설정과 스타일 연결을 마칩니다. -->
+<body> <!-- 사용자가 실제로 보는 화면 영역을 시작합니다. -->
+<header class="site-header"> <!-- 서비스 로고와 탐색 메뉴를 담는 머리글입니다. -->
+<a class="brand" href="#home" aria-label="무비나우 홈"> <!-- 로고를 누르면 페이지 홈으로 이동합니다. -->
+<span class="brand-mark" aria-hidden="true">M</span> <!-- 서비스 이니셜을 장식용 로고로 표시합니다. -->
+<span>movie<span class="brand-accent">now</span></span> <!-- 서비스 이름을 표시합니다. -->
+</a> <!-- 서비스 로고 링크를 닫습니다. -->
+<nav class="main-nav" aria-label="주요 메뉴"> <!-- 페이지 안의 주요 영역으로 이동하는 메뉴입니다. -->
+<a class="nav-link is-active" href="#movies">영화 찾기</a> <!-- 영화 목록 영역으로 이동합니다. -->
+<a class="nav-link" href="#showtimes">상영 시간</a> <!-- 극장별 상영 시간 영역으로 이동합니다. -->
+<a class="nav-link" href="#favorites">내 극장</a> <!-- 선호 극장 설정 영역으로 이동합니다. -->
+</nav> <!-- 주요 메뉴를 닫습니다. -->
+<span class="header-note"><span class="live-dot" aria-hidden="true"></span> 오늘의 영화 가이드</span> <!-- 현재 페이지의 성격을 표시합니다. -->
+</header> <!-- 서비스 머리글을 닫습니다. -->
+<main id="home"> <!-- 영화 서비스의 주요 콘텐츠를 시작합니다. -->
+<section class="hero" aria-labelledby="hero-title"> <!-- 추천 영화와 검색창을 보여주는 첫 화면입니다. -->
+<div class="hero-copy"> <!-- 첫 화면의 제목과 설명을 묶습니다. -->
+<p class="eyebrow"><span class="eyebrow-line"></span> 오늘, 어떤 이야기를 볼까요?</p> <!-- 영화 탐색을 시작하도록 짧게 안내합니다. -->
+<h1 id="hero-title">다음 영화는<br><span>무비나우에서.</span></h1> <!-- 서비스의 핵심 가치를 강조합니다. -->
+<p class="hero-description">상영 중인 영화부터 자주 가는 극장의 시간표까지,<br class="desktop-break"> 관람 계획에 필요한 정보를 한곳에서 확인하세요.</p> <!-- 제공하는 정보를 간단하게 소개합니다. -->
+<form class="search-form" id="movie-search-form" role="search"> <!-- 영화 이름을 검색하는 입력 폼입니다. -->
+<label class="visually-hidden" for="movie-search-input">영화 제목 검색</label> <!-- 스크린 리더 사용자에게 검색 입력 목적을 알려줍니다. -->
+<span class="search-icon" aria-hidden="true">⌕</span> <!-- 입력창에 장식용 검색 아이콘을 표시합니다. -->
+<input id="movie-search-input" type="search" placeholder="보고 싶은 영화 제목을 검색하세요" autocomplete="off"> <!-- 사용자가 찾을 영화 제목을 입력합니다. -->
+<button type="submit" class="search-button">검색</button> <!-- 입력한 제목을 기준으로 영화 목록을 검색합니다. -->
+</form> <!-- 영화 검색 폼을 닫습니다. -->
+<p class="hero-caption">예매 없이 영화와 상영 시간만 빠르게 확인해요.</p> <!-- 서비스가 예매 기능을 제공하지 않음을 안내합니다. -->
+</div> <!-- 첫 화면 문구 영역을 닫습니다. -->
+<div class="hero-art" aria-hidden="true"> <!-- 추천 영화를 장식용 포스터로 보여줍니다. -->
+<div class="hero-orbit orbit-one"></div> <!-- 배경에 첫 번째 원형 장식을 추가합니다. -->
+<div class="hero-orbit orbit-two"></div> <!-- 배경에 두 번째 원형 장식을 추가합니다. -->
+<div class="hero-poster"> <!-- 대표 영화의 포스터 그림을 구성합니다. -->
+<span class="hero-poster-kicker">무비나우 PICK</span> <!-- 추천 영화 표시를 포스터에 넣습니다. -->
+<span class="hero-poster-symbol">✦</span> <!-- 별 모양으로 영화 포스터를 장식합니다. -->
+<span class="hero-poster-title">별이<br>내리는 밤</span> <!-- 가상의 추천 영화 제목을 포스터에 표시합니다. -->
+<span class="hero-poster-caption">우리의 우주가 만나는 순간</span> <!-- 포스터에 짧은 소개 문구를 표시합니다. -->
+</div> <!-- 대표 포스터 구성을 닫습니다. -->
+<span class="floating-ticket ticket-one">NOW<br><strong>상영 중</strong></span> <!-- 상영 중 영화 정보를 장식용 표식으로 보여줍니다. -->
+<span class="floating-ticket ticket-two">✦ <strong>오늘의 추천</strong></span> <!-- 오늘의 추천 영화 표식을 보여줍니다. -->
+</div> <!-- 추천 영화 장식 영역을 닫습니다. -->
+</section> <!-- 첫 화면 추천 영역을 닫습니다. -->
+<section class="movie-section" id="movies" aria-labelledby="movies-title"> <!-- 박스오피스와 영화 탐색 목록을 담습니다. -->
+<div class="section-heading"> <!-- 영화 목록 제목과 현재 목록 설명을 배치합니다. -->
+<div> <!-- 영화 목록 제목을 묶습니다. -->
+<p class="section-kicker">MOVIE RECOMMENDATIONS</p> <!-- 영화 추천 목록 영역임을 표시합니다. -->
+<h2 id="movies-title">영화 추천 순위</h2> <!-- 영화 추천 목록 제목을 표시합니다. -->
+<p class="section-description" id="movie-count">공개 영화 정보를 불러오는 중입니다.</p> <!-- 현재 표시되는 영화 수와 추천 기준을 안내합니다. -->
+</div> <!-- 영화 목록 제목 영역을 닫습니다. -->
+<div class="api-panel"> <!-- 키 없는 공개 영화 정보와 실제 박스오피스 입력을 표시합니다. -->
+<button class="public-movies-button" id="load-public-movies-button" type="button">키 없이 영화 정보 불러오기</button> <!-- 공개 데이터에서 영화 정보를 가져와 개봉일 순으로 정렬합니다. -->
+<form class="api-key-form" id="movie-api-form"> <!-- KOBIS API 키로 실제 박스오피스를 요청합니다. -->
+<label class="visually-hidden" for="kobis-api-key">KOBIS API 키</label> <!-- 스크린 리더 사용자에게 키 입력 목적을 알려줍니다. -->
+<input id="kobis-api-key" type="password" placeholder="KOBIS API 키 입력" autocomplete="off" spellcheck="false" required> <!-- 발급받은 API 키를 저장하지 않고 입력받습니다. -->
+<button id="load-real-movies-button" type="submit">KOBIS 실제 순위</button> <!-- 키가 있으면 실제 박스오피스를 가져옵니다. -->
+</form> <!-- API 키 입력 폼을 닫습니다. -->
+<button class="demo-movies-button" id="demo-movies-button" type="button" hidden>예시 영화로 돌아가기</button> <!-- 실제 목록에서 기존 예시 영화로 되돌아갑니다. -->
+<p class="api-status" id="api-status" role="status" aria-live="polite">공개 영화 정보를 불러오는 중입니다.</p> <!-- 공개 정보와 박스오피스 요청 상태를 안내합니다. -->
+<p class="api-note">키 없는 <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata 공개 데이터</a>에서 최근 개봉 영화를 가져와 최신 개봉일 순으로 표시합니다. 이 순서는 실제 인기·흥행 순위가 아닙니다. 실제 박스오피스는 <a href="https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do" target="_blank" rel="noreferrer">KOBIS API 키</a>가 필요하며, 포스터와 지점별 시간표는 예시입니다. KOBIS 키는 브라우저 개발자 도구에 노출될 수 있습니다.</p> <!-- 출처와 추천 정렬 기준, 실제 순위 구분 및 키 보안 한계를 안내합니다. -->
+</div> <!-- API 연동 안내 영역을 닫습니다. -->
+</div> <!-- 영화 목록 제목 영역을 닫습니다. -->
+<div class="filter-row" id="genre-filters" aria-label="장르별 영화 필터"> <!-- 장르별 목록 필터 버튼을 표시합니다. -->
+<button class="filter-chip is-selected" type="button" data-genre="전체" aria-pressed="true">전체 영화</button> <!-- 모든 장르의 영화를 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="SF" aria-pressed="false">SF</button> <!-- SF 장르 영화만 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="드라마" aria-pressed="false">드라마</button> <!-- 드라마 장르 영화만 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="액션" aria-pressed="false">액션</button> <!-- 액션 장르 영화만 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="코미디" aria-pressed="false">코미디</button> <!-- 코미디 장르 영화만 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="애니메이션" aria-pressed="false">애니메이션</button> <!-- 애니메이션 장르 영화만 표시합니다. -->
+<button class="filter-chip" type="button" data-genre="스릴러" aria-pressed="false">스릴러</button> <!-- 스릴러 장르 영화만 표시합니다. -->
+</div> <!-- 장르 필터 목록을 닫습니다. -->
+<div class="movie-grid" id="movie-grid" aria-live="polite"></div> <!-- 영화 포스터 카드를 JavaScript로 표시합니다. -->
+</section> <!-- 영화 탐색 영역을 닫습니다. -->
+<section class="showtime-section" id="showtimes" aria-labelledby="showtime-title"> <!-- 선호 극장별 영화 시간표를 담습니다. -->
+<div class="showtime-heading"> <!-- 상영 시간 제목과 날짜 선택을 배치합니다. -->
+<div> <!-- 상영 시간 제목과 설명을 묶습니다. -->
+<p class="section-kicker">YOUR NEXT MOVIE</p> <!-- 선호 극장 시간표 영역을 나타내는 라벨입니다. -->
+<h2 id="showtime-title">가까운 상영 시간</h2> <!-- 극장별 상영 시간 제목을 표시합니다. -->
+<p class="section-description">선호 극장을 등록하면 시간표를 먼저 보여드려요.</p> <!-- 선호 극장 기능을 설명합니다. -->
+<p class="sample-schedule-note">극장별 시간표는 시연용 예시이며, KOBIS는 지점별 상영 시간을 제공하지 않습니다.</p> <!-- 영화 정보와 극장별 시간표의 데이터 출처를 구분합니다. -->
+</div> <!-- 상영 시간 설명을 닫습니다. -->
+<label class="date-picker-label" for="schedule-date">관람 날짜 <!-- 날짜 선택 입력의 목적을 안내합니다. -->
+<input id="schedule-date" type="date"> <!-- 사용자가 시간표를 확인할 날짜를 선택합니다. -->
+</label> <!-- 날짜 선택 입력 라벨을 닫습니다. -->
+</div> <!-- 상영 시간 제목 영역을 닫습니다. -->
+<div class="showtime-grid" id="showtime-grid" aria-live="polite"></div> <!-- 선택 날짜와 극장 기준으로 시간표를 표시합니다. -->
+</section> <!-- 상영 시간 영역을 닫습니다. -->
+<section class="theater-section" id="favorites" aria-labelledby="theater-title"> <!-- 사용자의 선호 극장을 관리합니다. -->
+<div class="theater-intro"> <!-- 선호 극장 안내와 추가 도구를 배치합니다. -->
+<div> <!-- 선호 극장 안내 문구를 묶습니다. -->
+<p class="section-kicker">YOUR THEATERS</p> <!-- 선호 극장 영역을 나타내는 라벨입니다. -->
+<h2 id="theater-title">내가 자주 가는 극장</h2> <!-- 선호 극장 관리 제목을 표시합니다. -->
+<p class="section-description">최대 5곳까지 저장하고, 상영 시간을 빠르게 확인하세요.</p> <!-- 극장 저장 한도와 기능을 안내합니다. -->
+</div> <!-- 선호 극장 안내 문구를 닫습니다. -->
+<div class="theater-add"> <!-- 극장 선택과 추가 버튼을 한데 모읍니다. -->
+<label class="visually-hidden" for="theater-select">추가할 극장 선택</label> <!-- 스크린 리더 사용자에게 극장 선택 목적을 알려줍니다. -->
+<select id="theater-select"></select> <!-- 추가할 수 있는 극장 지점을 선택합니다. -->
+<button class="add-theater-button" id="add-theater-button" type="button">+ 극장 추가</button> <!-- 선택한 극장을 선호 목록에 추가합니다. -->
+</div> <!-- 극장 추가 도구를 닫습니다. -->
+</div> <!-- 선호 극장 안내 영역을 닫습니다. -->
+<div class="favorite-list" id="favorite-list" aria-live="polite"></div> <!-- 저장한 극장을 제거할 수 있는 태그로 표시합니다. -->
+<p class="app-message" id="app-message" role="status" aria-live="polite">원하는 영화를 선택하면 상세 정보와 극장별 시간표를 볼 수 있어요.</p> <!-- 선택과 저장 결과, 오류를 알려줍니다. -->
+</section> <!-- 선호 극장 관리 영역을 닫습니다. -->
+<footer class="site-footer"> <!-- 제공 범위와 시간표 데이터 안내를 표시합니다. -->
+<a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">M</span><span>movie<span class="brand-accent">now</span></span></a> <!-- 페이지 처음으로 돌아가는 작은 로고입니다. -->
+<p>영화 탐색과 상영 시간 확인을 위한 서비스입니다. 예매와 결제는 제공하지 않습니다.</p> <!-- 서비스에서 예매를 진행할 수 없음을 다시 안내합니다. -->
+<p class="demo-note">※ 포스터 그림과 극장별 상영 시간은 화면 시연용 정보입니다.</p> <!-- 포스터 그림과 시간표가 실시간 데이터가 아님을 안내합니다. -->
+</footer> <!-- 제공 범위 안내 영역을 닫습니다. -->
+</main> <!-- 페이지 주요 콘텐츠를 닫습니다. -->
+<dialog class="movie-dialog" id="movie-dialog" aria-labelledby="dialog-movie-title"> <!-- 영화 상세 정보와 극장 시간표를 모달로 표시합니다. -->
+<div class="dialog-shell"> <!-- 모달 내용과 닫기 버튼을 담습니다. -->
+<button class="dialog-close" id="dialog-close" type="button" aria-label="상세 정보 닫기">×</button> <!-- 상세 정보 창을 닫습니다. -->
+<div class="dialog-content" id="dialog-content"></div> <!-- 선택한 영화 상세 정보와 상영 시간을 표시합니다. -->
+</div> <!-- 모달 내용을 닫습니다. -->
+</dialog> <!-- 영화 상세 정보 모달을 닫습니다. -->
+<script src="js/script.js"></script> <!-- 영화 목록과 상영 정보 동작을 담당하는 JavaScript를 연결합니다. -->
+</body> <!-- 사용자가 보는 페이지 영역을 닫습니다. -->
+</html> <!-- HTML 문서를 마칩니다. -->

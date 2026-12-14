@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>기본 규칙 | PIN LAB</title>
+    <link rel="icon" href="../images/portfolio-icon.png" />
+    <link rel="stylesheet" href="../css/bowling.css" />
+    <link rel="stylesheet" href="../css/rules-media.css" />
+    <script src="../js/rules-media.js" defer></script>
+      <link rel="stylesheet" href="../css/pinlab-design.css" />
+    <script src="../js/pinlab-design.js" defer></script>
+    <link rel="stylesheet" href="../css/pinlab-sections.css" />
+    <script src="../js/pinlab-sections.js" defer></script>
+    <link rel="stylesheet" href="../css/pinlab-nav.css" />
+  </head>
+  <body class="rules-page">
+    <header class="site-header">
+      <nav class="nav shell">
+        <a class="logo" href="index.html"
+          ><span class="logo-mark" aria-hidden="true"></span>PIN LAB</a
+        >
+        <div class="nav-links">
+          <a href="index.html">홈</a
+          ><a class="active" href="minfo.html">기본 규칙</a
+          ><a href="mstudy.html">투구 기술</a><a href="mcareer.html">장비</a
+          ><a href="mideas.html">연습 기록</a
+          ><a href="mcourses.html">볼링 훈련</a
+          ><a href="mgame.html">볼링 게임</a
+          ><a class="account-nav-link" href="mauth.html">로그인</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="shell photo-hero-layout"><div class="photo-hero-copy">
+          <p class="eyebrow">01 · BASICS</p>
+          <h1>게임의 흐름부터<br />점수 계산까지.</h1>
+          <p class="lead">
+            볼링은 10개의 핀을 쓰러뜨리는 경기입니다. 한 게임은 10프레임이며
+            스트라이크와 스페어에는 다음 투구 점수가 보너스로 더해집니다.
+          </p>
+        </div><img class="content-photo photo-hero" src="../images/photos/pocket.jpg" alt="레인 위에서 핀을 향해 굴러가는 볼링공" width="2560" height="1920" loading="eager" decoding="async" /></div>
+      </section>
+      <section class="section shell">
+        <div class="section-head">
+          <p class="eyebrow">CORE RULES</p>
+          <h2 id="core-rules">먼저 알아둘 네 가지</h2>
+        </div>
+        <div class="rule-tabs" aria-label="알아볼 규칙"><button type="button" class="rule-tab" id="rule-tab-0" data-rule="0"><b aria-hidden="true">FRAME</b><span>핀과 프레임</span></button><button type="button" class="rule-tab" id="rule-tab-1" data-rule="1"><b aria-hidden="true">X</b><span>스트라이크</span></button><button type="button" class="rule-tab" id="rule-tab-2" data-rule="2"><b aria-hidden="true">/</b><span>스페어</span></button><button type="button" class="rule-tab" id="rule-tab-3" data-rule="3"><b aria-hidden="true">7 2</b><span>오픈 프레임</span></button></div>
+        <div class="rules-lab">
+          <section class="rule-scoreboard" aria-labelledby="score-example-title">
+            <div class="scoreboard-header"><div><p class="eyebrow">READ THE SCORE</p><h3 id="score-example-title">점수판으로 이해하기</h3></div><span class="scoreboard-player">PLAYER<br /><b>PIN LAB</b></span></div>
+            <table class="frame-board"><caption id="score-example-caption">첫 세 프레임의 점수 계산 예시</caption><thead><tr><th scope="col">1 FRAME</th><th scope="col">2 FRAME</th><th scope="col">3 FRAME</th></tr></thead><tbody><tr class="frame-rolls"><td id="frame-roll-0">3　6</td><td id="frame-roll-1">5　4</td><td id="frame-roll-2">6　2</td></tr><tr class="frame-totals"><td id="frame-total-0">9</td><td id="frame-total-1">18</td><td id="frame-total-2">26</td></tr></tbody></table>
+            <p class="scoreboard-key">위는 투구 결과, 아래는 누적 점수입니다.</p>
+            <div class="rule-equation" aria-live="polite"><span>첫 프레임 계산</span><strong id="rule-equation">3 + 6 = 9점</strong><p id="rule-explanation">두 번의 투구가 한 프레임을 만듭니다. 다음 프레임 점수를 차례로 더해갑니다.</p></div>
+          </section>
+          <div class="rule-lessons"><article class="rule-lesson" id="rule-lesson-0">
+            <figure class="rule-motion"><div class="rule-motion__screen"><video muted loop playsinline preload="none" poster="../videos/rules/frame-poster.jpg" data-src="../videos/rules/frame.mp4" data-title="핀과 프레임" aria-label="첫 투구 후 남은 핀을 확인하는 실제 영상" width="960" height="540"><a href="../videos/rules/frame.mp4">핀과 프레임 영상 보기</a></video><span class="rule-motion__state" aria-hidden="true">실제 촬영 · 반복 영상</span><button class="rule-motion__toggle" type="button" aria-label="핀과 프레임 영상 재생" hidden>▶</button></div><figcaption>1차 투구 · 남은 핀 확인</figcaption></figure>
+            <h3>핀과 프레임</h3>
+            <p>
+              각 프레임에서 최대 두 번 투구해 10개의 핀을 쓰러뜨립니다.
+              10프레임에서는 결과에 따라 보너스 투구가 주어집니다.
+            </p>
+          
+          </article>
+<article class="rule-lesson" id="rule-lesson-1">
+            <figure class="rule-motion"><div class="rule-motion__screen"><video muted loop playsinline preload="none" poster="../videos/rules/strike-poster.jpg" data-src="../videos/rules/strike.mp4" data-title="스트라이크" aria-label="첫 투구로 열 개의 핀을 모두 쓰러뜨리는 실제 영상" width="960" height="540"><a href="../videos/rules/strike.mp4">스트라이크 영상 보기</a></video><span class="rule-motion__state" aria-hidden="true">실제 촬영 · 반복 영상</span><button class="rule-motion__toggle" type="button" aria-label="스트라이크 영상 재생" hidden>▶</button></div><figcaption>1차 투구 · 10핀 모두 처리</figcaption></figure>
+            <h3>스트라이크</h3>
+            <p>
+              첫 투구에 10핀을 모두 쓰러뜨린 경우입니다. 다음 두 번의 투구
+              점수가 보너스로 더해집니다.
+            </p>
+          
+          </article>
+<article class="rule-lesson" id="rule-lesson-2">
+            <figure class="rule-motion"><div class="rule-motion__screen"><video muted loop playsinline preload="none" poster="../videos/rules/spare-poster.jpg" data-src="../videos/rules/spare.mp4" data-title="스페어" aria-label="두 번째 투구로 남은 세 개의 핀을 처리하는 실제 영상" width="960" height="540"><a href="../videos/rules/spare.mp4">스페어 영상 보기</a></video><span class="rule-motion__state" aria-hidden="true">실제 촬영 · 반복 영상</span><button class="rule-motion__toggle" type="button" aria-label="스페어 영상 재생" hidden>▶</button></div><figcaption>2차 투구 · 남은 3핀 처리</figcaption></figure>
+            <h3>스페어</h3>
+            <p>
+              두 번의 투구로 10핀을 모두 처리한 경우입니다. 다음 한 번의 투구
+              점수가 보너스로 더해집니다.
+            </p>
+          
+          </article>
+<article class="rule-lesson" id="rule-lesson-3">
+            <figure class="rule-motion"><div class="rule-motion__screen"><video muted loop playsinline preload="none" poster="../videos/rules/open-frame-poster.jpg" data-src="../videos/rules/open-frame.mp4" data-title="오픈 프레임" aria-label="두 번째 투구 후에도 핀 하나가 남는 실제 영상" width="960" height="540"><a href="../videos/rules/open-frame.mp4">오픈 프레임 영상 보기</a></video><span class="rule-motion__state" aria-hidden="true">실제 촬영 · 반복 영상</span><button class="rule-motion__toggle" type="button" aria-label="오픈 프레임 영상 재생" hidden>▶</button></div><figcaption>2차 투구 · 1핀 남음</figcaption></figure>
+            <h3>오픈 프레임</h3>
+            <p>
+              두 번 던진 뒤에도 핀이 남은 프레임입니다. 해당 프레임에서 쓰러뜨린
+              핀 수만 점수에 반영됩니다.
+            </p>
+          
+          </article></div>
+        </div>
+<table class="score-table">
+          <thead>
+            <tr>
+              <th>표기</th>
+              <th>의미</th>
+              <th>계산 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>X</td>
+              <td>스트라이크</td>
+              <td>10점 + 다음 두 투구</td>
+            </tr>
+            <tr>
+              <td>/</td>
+              <td>스페어</td>
+              <td>10점 + 다음 한 투구</td>
+            </tr>
+            <tr>
+              <td>-</td>
+              <td>거터 또는 미스</td>
+              <td>0점</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+    <footer class="site-footer">© 2026 PIN LAB <a href="photo-credits.html">사진·영상 출처</a> <a href="msites.html">연결된 사이트</a></footer>
+    <script src="../js/music.js" defer></script>
+  </body>
+</html>

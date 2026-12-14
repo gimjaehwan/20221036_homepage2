@@ -1,0 +1,74 @@
+<!doctype html> <!-- 브라우저가 이 파일을 최신 HTML 표준으로 해석하도록 선언합니다. -->
+<html lang="ko"> <!-- 화면의 기본 언어를 한국어로 지정합니다. -->
+<head> <!-- 페이지 설정과 외부 파일 연결을 시작합니다. -->
+<meta charset="UTF-8"> <!-- 한글과 특수 문자가 깨지지 않도록 문자 인코딩을 지정합니다. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 모바일 화면 너비에 맞춰 페이지 크기를 조정합니다. -->
+<meta name="theme-color" content="#f5f8ff"> <!-- 모바일 브라우저 상단 색상을 페이지 배경과 맞춥니다. -->
+<meta name="description" content="현재 위치와 검색한 장소의 오늘 날씨와 5일 예보를 확인하세요."> <!-- 검색 결과와 페이지 설명에 사용할 문장을 지정합니다. -->
+<title>오늘의 날씨 | 하루 날씨</title> <!-- 브라우저 탭에 표시할 페이지 제목을 지정합니다. -->
+<link rel="stylesheet" href="css/style.css"> <!-- 화면 디자인을 담당하는 CSS 파일을 연결합니다. -->
+</head> <!-- 페이지 설정과 외부 파일 연결을 마칩니다. -->
+<body> <!-- 사용자가 실제로 보는 화면 영역을 시작합니다. -->
+<main class="weather-app"> <!-- 날씨 서비스의 주요 콘텐츠를 감싸는 영역입니다. -->
+<header class="site-header"> <!-- 서비스 이름과 위치 새로고침 버튼을 배치하는 영역입니다. -->
+<a class="brand" href="./" aria-label="하루 날씨 첫 화면"> <!-- 로고를 눌렀을 때 첫 화면으로 이동하게 합니다. -->
+<span class="brand-icon" aria-hidden="true">☀</span> <!-- 장식용 날씨 아이콘을 표시합니다. -->
+<span>하루 날씨</span> <!-- 서비스 이름을 표시합니다. -->
+</a> <!-- 서비스 로고 링크를 닫습니다. -->
+<button class="location-button" id="location-button" type="button"> <!-- 사용자가 언제든 현재 위치 날씨를 다시 요청할 수 있게 합니다. -->
+<span aria-hidden="true">◎</span> 현재 위치 <!-- 버튼 아이콘과 설명을 표시합니다. -->
+</button> <!-- 현재 위치 버튼을 닫습니다. -->
+</header> <!-- 서비스 머리글 영역을 닫습니다. -->
+<section class="intro" aria-labelledby="page-title"> <!-- 페이지 소개와 장소 검색을 한 영역으로 묶습니다. -->
+<p class="eyebrow">오늘의 날씨를 한눈에</p> <!-- 페이지 목적을 짧게 소개합니다. -->
+<h1 id="page-title">어디의 날씨가 궁금하세요?</h1> <!-- 사용자가 할 일을 명확히 안내합니다. -->
+<p class="intro-copy">현재 위치를 확인하거나, 도시 이름으로 날씨를 검색해 보세요.</p> <!-- 위치 권한과 검색을 모두 사용할 수 있음을 안내합니다. -->
+<form class="search-form" id="search-form" role="search"> <!-- 장소를 입력하고 검색 결과를 요청하는 폼입니다. -->
+<label class="visually-hidden" for="place-input">도시 또는 지역 이름</label> <!-- 스크린 리더 사용자에게 검색 입력 목적을 알려줍니다. -->
+<span class="search-icon" aria-hidden="true">⌕</span> <!-- 검색 입력창에 장식용 검색 아이콘을 표시합니다. -->
+<input id="place-input" name="place" type="search" placeholder="예: 서울, 부산, Tokyo" autocomplete="off" required> <!-- 사용자가 찾을 장소 이름을 입력합니다. -->
+<button class="search-button" id="search-button" type="submit">날씨 검색</button> <!-- 입력한 장소의 검색을 시작합니다. -->
+</form> <!-- 장소 검색 폼을 닫습니다. -->
+<div class="search-results" id="search-results" aria-label="장소 검색 결과"></div> <!-- 같은 이름의 장소를 구분해 선택할 수 있도록 결과를 표시합니다. -->
+<p class="status-message" id="status-message" role="status" aria-live="polite">현재 위치의 날씨를 확인하고 있어요.</p> <!-- 위치 확인·검색·오류 안내를 접근성 있게 전달합니다. -->
+</section> <!-- 페이지 소개와 장소 검색 영역을 닫습니다. -->
+<section class="weather-content" id="weather-content" aria-label="날씨 정보"> <!-- 현재 날씨와 예보를 표시하는 영역입니다. -->
+<article class="current-card" aria-labelledby="current-title"> <!-- 현재 기온과 날씨 정보를 강조해서 표시합니다. -->
+<div class="current-topline"> <!-- 현재 위치 이름과 조회 시각을 표시합니다. -->
+<div> <!-- 장소 이름을 묶습니다. -->
+<p class="section-label">지금 이곳은</p> <!-- 현재 날씨 카드의 내용을 알려줍니다. -->
+<h2 id="current-title">날씨를 불러오는 중</h2> <!-- 현재 선택한 장소 이름을 표시합니다. -->
+</div> <!-- 장소 이름 영역을 닫습니다. -->
+<p class="updated-time" id="updated-time"></p> <!-- 날씨 정보를 확인한 시간을 표시합니다. -->
+</div> <!-- 현재 위치와 확인 시각 영역을 닫습니다. -->
+<div class="current-weather"> <!-- 날씨 아이콘과 기온을 나란히 배치합니다. -->
+<span class="weather-icon current-icon" id="current-icon" aria-hidden="true">☁️</span> <!-- 현재 날씨를 직관적인 아이콘으로 표시합니다. -->
+<div class="temperature-block"> <!-- 현재 기온과 날씨 설명을 묶습니다. -->
+<p class="temperature"><span id="current-temperature">--</span><span class="temperature-unit">°</span></p> <!-- 현재 기온을 크게 표시합니다. -->
+<p class="condition" id="current-condition">날씨 정보를 기다리고 있어요</p> <!-- 날씨 상태를 쉬운 표현으로 표시합니다. -->
+</div> <!-- 현재 기온과 설명 영역을 닫습니다. -->
+</div> <!-- 날씨 아이콘과 기온 영역을 닫습니다. -->
+<div class="current-details"> <!-- 체감 온도, 습도, 바람 정보를 카드로 표시합니다. -->
+<div class="detail-item"><span class="detail-icon" aria-hidden="true">🌡️</span><span class="detail-label">체감 온도</span><strong><span id="feels-like">--</span>°</strong></div> <!-- 몸으로 느껴지는 온도를 표시합니다. -->
+<div class="detail-item"><span class="detail-icon" aria-hidden="true">💧</span><span class="detail-label">습도</span><strong><span id="humidity">--</span>%</strong></div> <!-- 공기 중 습도를 표시합니다. -->
+<div class="detail-item"><span class="detail-icon" aria-hidden="true">💨</span><span class="detail-label">바람</span><strong><span id="wind-speed">--</span> <small>km/h</small></strong></div> <!-- 바람의 속도를 시간당 킬로미터로 표시합니다. -->
+</div> <!-- 현재 날씨 세부 정보 영역을 닫습니다. -->
+</article> <!-- 현재 날씨 카드 영역을 닫습니다. -->
+<section class="forecast-section" aria-labelledby="forecast-title"> <!-- 앞으로의 날씨 예보를 표시하는 영역입니다. -->
+<div class="section-heading"> <!-- 예보 제목과 표시 날짜 수를 배치합니다. -->
+<div><p class="section-label">미리 준비하는 하루</p><h2 id="forecast-title">5일 날씨 예보</h2></div> <!-- 예보의 제목과 설명을 표시합니다. -->
+<span class="forecast-note">오늘부터 5일</span> <!-- 예보에 포함되는 날짜 범위를 안내합니다. -->
+</div> <!-- 예보 제목 영역을 닫습니다. -->
+<div class="forecast-list" id="forecast-list" aria-live="polite"> <!-- JavaScript가 날짜별 예보 카드를 추가합니다. -->
+<p class="forecast-placeholder">날씨 정보를 불러오면 5일 예보가 여기에 표시됩니다.</p> <!-- 예보를 불러오는 동안 안내 문구를 표시합니다. -->
+</div> <!-- 날짜별 예보 목록을 닫습니다. -->
+</section> <!-- 날씨 예보 영역을 닫습니다. -->
+</section> <!-- 날씨 정보 전체 영역을 닫습니다. -->
+<footer class="site-footer"> <!-- 데이터 출처와 위치 정보 안내를 표시합니다. -->
+<p>날씨 데이터 제공: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p> <!-- 날씨 정보 제공처를 밝혀 출처를 표시합니다. -->
+<p>위치 정보는 이 기기에서 날씨를 조회하는 데만 사용됩니다.</p> <!-- 위치 정보를 서버에 저장하지 않음을 안내합니다. -->
+</footer> <!-- 데이터 출처와 안내 영역을 닫습니다. -->
+</main> <!-- 날씨 서비스 주요 콘텐츠 영역을 닫습니다. -->
+<script src="js/script.js"></script> <!-- 위치 확인과 날씨 조회를 담당하는 JavaScript 파일을 연결합니다. -->
+</body> <!-- 사용자가 보는 화면 영역을 닫습니다. -->
+</html> <!-- HTML 문서를 마칩니다. -->
